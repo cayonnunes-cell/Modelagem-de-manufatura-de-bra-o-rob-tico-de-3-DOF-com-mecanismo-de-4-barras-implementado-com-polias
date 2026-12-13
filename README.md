@@ -33,4 +33,6 @@ $$\theta_3 = -(\theta_1 + \theta_2)$$
 Dessa forma, a orientação absoluta do efetuador terminal em relação ao solo permanece constante durante toda a movimentação do braço:
 
 $$\theta_{\text{efetuador}} = \theta_1 + \theta_2 + \theta_3 = 0$$
+## Software
+Na pasta firmware pode se encontrar todos os arquivos `.ino` desenvolvidos para as três fases.
 

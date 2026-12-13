@@ -35,4 +35,39 @@ Dessa forma, a orientação absoluta do efetuador terminal em relação ao solo 
 $$\theta_{\text{efetuador}} = \theta_1 + \theta_2 + \theta_3 = 0$$
 ## Software
 Na pasta firmware pode se encontrar todos os arquivos `.ino` desenvolvidos para as três fases.
+Todos os códigos utilizam loops e delays para implementação de velocidade ajustável dos servos, mudando apenas na arquitetura geral do movimento dos servos, dado que o sequencial, cria funções para cada servo e a executa sequencialmente, o simultaneo
+atualiza as 3 variáveis de ângulo dentro de um loop, efetivamente mexendo ao mesmo tempo. Já para a fase 3, tem se um tratamento especifico nas velocidades dos servos:
+Para garantir que os três atuadores atinjam suas posições finais simultaneamente — independentemente da amplitude do deslocamento angular individual —, o sistema implementa uma **interpolação sincronizada parametrizada no tempo**.
+
+#### 1. Deslocamento Angular e Tempo de Execução
+
+Dadas as posições iniciais ($`\theta_{i,\text{ini}}`$) e finais ($`\theta_{i,\text{fim}}`$) para cada junta $`i \in \{1, 2, 3\}`$, calcula-se o deslocamento angular total de cada eixo:
+
+$$\Delta\theta_i = \theta_{i,\text{fim}} - \theta_{i,\text{ini}}$$
+
+Para respeitar o limite dinâmico dos atuadores, o tempo total de execução da trajetória ($`T`$) é ditado pela junta que necessita percorrer a maior excursão angular absoluta ($`\Delta\theta_{\max}`$), dada uma velocidade angular máxima de referência ($`\omega_{\max}`$):
+
+$$\Delta\theta_{\max} = \max\left(|\Delta\theta_1|,\ |\Delta\theta_2|,\ |\Delta\theta_3|\right)$$
+
+$$T = \frac{\Delta\theta_{\max}}{\omega_{\max}}$$
+
+#### 2. Parametrização Temporal Normalizada
+
+Em vez de calcular velocidades independentes por canal PWM, o tempo decorrido $`t \in [0, T]`$ é normalizado em uma variável de progresso adimensional $`s(t) \in [0, 1]`$:
+
+$$s(t) = \frac{t}{T}$$
+
+Para evitar descontinuidades de aceleração na partida e na parada (reduzindo vibrações mecânicas nas correias e polias), aplica-se um polinômio cúbico de suavização (*smoothstep*) sobre o parâmetro temporal:
+
+$$\sigma(t) = 3s(t)^2 - 2s(t)^3$$
+
+Este perfil garante condições de contorno com velocidade nula nas extremidades ($`\dot{\sigma}(0) = \dot{\sigma}(T) = 0`$), mantendo $`\sigma(0) = 0`$ e $`\sigma(T) = 1`$.
+
+#### 3. Lei de Movimento Proporcional
+
+A posição angular instantânea $`\theta_i(t)`$ de cada servo ao longo do movimento é obtida pela combinação linear entre a posição inicial e o deslocamento total ponderado pelo mesmo fator de progresso $`\sigma(t)`$:
+
+$$\theta_i(t) = \theta_{i,\text{ini}} + \sigma(t) \cdot \Delta\theta_i$$
+
+Como o fator escalar $`\sigma(t)`$ é compartilhado entre todas as juntas a cada ciclo de controle, as velocidades angulares instantâneas mantêm uma razão fixa proporcional aos respectivos deslocamentos ($`\omega_i(t) \propto \Delta\theta_i`$), assegurando que todos os eixos iniciem e concluam o movimento no mesmo instante $`T`$.
 

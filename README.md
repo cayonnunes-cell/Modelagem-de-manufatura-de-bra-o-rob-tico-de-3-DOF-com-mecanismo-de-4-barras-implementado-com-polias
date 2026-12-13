@@ -17,7 +17,7 @@ será crucial durante a montagem do braço, o diferencial esta na polia dupla, c
 integrado com uma polia que gira livremente também, sendo uma peca só. Com esse arranjo, a polia fixa consegue transmitir a referencia ate o efetuador terminal, e a polia dupla, quando o elo do cotovelo se mexe, age como um repetidor 
 da referencia da polia fixa.
 <p align="center">
-  <img src="./imagens/logo_espressif.png" alt="Espressif" height="550">
+  <img src="./imagens/Esquematico_polias.drawio.png" alt="Espressif" height="550">
 </p>
 
 

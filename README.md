@@ -20,8 +20,17 @@ da referencia da polia fixa.
   <img src="./imagens/esquematico_polias_maior.drawio.png" alt="Espressif" height="550">
 </p>
 
-O sistema mecânico então se trata de um sistema de 4 barras virtual em cascata, a polia na base, como e fixa, todo ângulo rotacionado pelo elo do ombro, a polia fixa não gira, porem a polia dupla gira em torno da polia fixa, fazendo com que a rotação $`\theta_0`$ seja 
-compensada negativamente na polia dupla, já que consegue girar livremente: $$\theta_1=-\theta_0$$, o mesmo se aplica quando o cotovelo rotaciona $\theta_1$, a polia dupla agora serve de polia fixa para o elo 2, dado que não ira girar por estar presa devido a polia fixa
-então: $\theta_2=-\theta_1$
+1. **Base (Referência Fixa):** Uma polia fixa solidária à estrutura da base define a orientação de referência ($\theta_{\text{ref}} = 0$).
+2. **Cotovelo (Polia Dupla Livre):** Montada livremente sobre o eixo do cotovelo, recebe a transmissão da base e serve de referência para o estágio seguinte.
+3. **Punho / Efetuador Terminal:** Integrado solidariamente à polia distal, girando livremente em torno do eixo do punho.
 
+Considerando os ângulos relativos das juntas do ombro ($\theta_1$), do cotovelo ($\theta_2$) e do punho ($\theta_3$), o primeiro estágio de correia faz com que a polia dupla compense a rotação do ombro, mantendo-se alinhada à base ($\theta_{\text{polia,cotovelo}} = -\theta_1$). 
+
+Como a polia dupla atua como uma base virtual fixa para o antebraço, o segundo estágio de correia compensa a rotação acumulada dos dois elos anteriores:
+
+$$\theta_3 = -(\theta_1 + \theta_2)$$
+
+Dessa forma, a orientação absoluta do efetuador terminal em relação ao solo permanece constante durante toda a movimentação do braço:
+
+$$\theta_{\text{efetuador}} = \theta_1 + \theta_2 + \theta_3 = 0$$
 

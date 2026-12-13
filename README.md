@@ -33,7 +33,7 @@ $$\theta_3 = -(\theta_1 + \theta_2)$$
 Dessa forma, a orientação absoluta do efetuador terminal em relação ao solo permanece constante durante toda a movimentação do braço:
 
 $$\theta_{\text{efetuador}} = \theta_1 + \theta_2 + \theta_3 = 0$$
-## Software
+## Firmware (C/C++ Arduino IDE)
 Na pasta firmware pode se encontrar todos os arquivos `.ino` desenvolvidos para as três fases.
 Todos os códigos utilizam loops e delays para implementação de velocidade ajustável dos servos, mudando apenas na arquitetura geral do movimento dos servos, dado que o sequencial, cria funções para cada servo e a executa sequencialmente, o simultaneo
 atualiza as 3 variáveis de ângulo dentro de um loop, efetivamente mexendo ao mesmo tempo. Já para a fase 3, tem se um tratamento especifico nas velocidades dos servos:

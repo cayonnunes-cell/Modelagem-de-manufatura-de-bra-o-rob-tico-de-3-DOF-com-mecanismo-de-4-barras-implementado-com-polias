@@ -16,5 +16,8 @@ das polias entre os elos, para que ambos as juntas, ao se mexer, mantenham o efe
 será crucial durante a montagem do braço, o diferencial esta na polia dupla, concêntrica com o eixo da junta do cotovelo, esta polia pode girar livremente e possui dois canais para o barbante, e por fim, o  efetuador terminal 
 integrado com uma polia que gira livremente também, sendo uma peca só. Com esse arranjo, a polia fixa consegue transmitir a referencia ate o efetuador terminal, e a polia dupla, quando o elo do cotovelo se mexe, age como um repetidor 
 da referencia da polia fixa.
+<p align="center">
+  <img src="./imagens/logo_espressif.png" alt="Espressif" height="550">
+</p>
 
 

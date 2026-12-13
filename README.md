@@ -19,7 +19,7 @@ da referencia da polia fixa.
 <p align="center">
   <img src="./imagens/esquematico_polias_maior.drawio.png" alt="Espressif" height="550">
 </p>
-O sistema mecânico então se trata de um sistema de 4 barras virtual em cascata, a polia na base, como e fixa, todo ângulo rotacionado pelo elo do ombro, a polia fixa não gira, porem a polia dupla gira em torno da polia fixa, fazendo com que a rotação $\theta_0$ seja 
+* O sistema mecânico então se trata de um sistema de 4 barras virtual em cascata, a polia na base, como e fixa, todo ângulo rotacionado pelo elo do ombro, a polia fixa não gira, porem a polia dupla gira em torno da polia fixa, fazendo com que a rotação $\theta_0$ seja 
 compensada negativamente na polia dupla, já que consegue girar livremente: $\theta_0=-\theta_1$
 
 

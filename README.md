@@ -21,6 +21,7 @@ da referencia da polia fixa.
 </p>
 
 O sistema mecânico então se trata de um sistema de 4 barras virtual em cascata, a polia na base, como e fixa, todo ângulo rotacionado pelo elo do ombro, a polia fixa não gira, porem a polia dupla gira em torno da polia fixa, fazendo com que a rotação $`\theta_0`$ seja 
-compensada negativamente na polia dupla, já que consegue girar livremente: $$\theta_1=-\theta_0$$
+compensada negativamente na polia dupla, já que consegue girar livremente: $$\theta_1=-\theta_0$$, o mesmo se aplica quando o cotovelo rotaciona $\theta_1$, a polia dupla agora serve de polia fixa para o elo 2, dado que já esta presa devido a polia fixa
+então: $\theta_2=-\theta_1$
 
 
